@@ -1,0 +1,48 @@
+system:
+  name: Cs2NaInCl6
+  wavecar: WAVECAR
+  poscar: POSCAR
+  output_dir: outputs_Cs2NaInCl6
+
+calculation:
+  ikpt: 1
+  vbm_band: 40
+  cbm_band: 41
+  spin: 1
+  lgamma: false
+
+  gap_ref_eV: 2.9501
+  use_gap_ref_fallback: true
+
+  force_kfrac: null
+  kfrac_tol: 1.0e-6
+
+  hbar_factor: 1.0
+
+polarizations:
+  Ex: [1.0, 0.0, 0.0]
+  Ey: [0.0, 1.0, 0.0]
+  Ez: [0.0, 0.0, 1.0]
+
+output:
+  write_cubes: true
+  write_phase_cube: true
+  phase_abs_cutoff: 0.05
+
+mask:
+  mode: priority_partition
+
+channels:
+  - name: InCl6
+    center_symbol: In
+    ligand_symbol: Cl
+    n_ligand: 6
+    r_center_A: 2.0
+    r_ligand_A: 1.6
+
+  - name: NaCl6
+    center_symbol: Na
+    ligand_symbol: Cl
+    n_ligand: 6
+    r_center_A: 2.0
+    r_ligand_A: 1.6

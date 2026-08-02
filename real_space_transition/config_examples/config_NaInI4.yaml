@@ -1,0 +1,86 @@
+# ============================================================
+# General configuration for real-space optical transition
+# density reconstruction and phase coherence factor analysis
+# ============================================================
+
+# --------------------- system information ---------------------
+system:
+  name: NaInI4
+  wavecar: WAVECAR
+  poscar: POSCAR
+  output_dir: outputs_NaInI4
+
+# --------------------- band-pair information ------------------
+calculation:
+  ikpt: 1
+  vbm_band: 96
+  cbm_band: 97
+  spin: 1
+  lgamma: false
+
+  # Reference band gap used when eigenvalues cannot be read from WAVECAR
+  gap_ref_eV: 2.4151
+  use_gap_ref_fallback: true
+
+  # Use null to read the k point from WAVECAR.
+  # Example: force_kfrac: [0.0, 0.0, 0.0]
+  force_kfrac: null
+  kfrac_tol: 1.0e-6
+
+  # Common prefactor used in the reconstructed pseudo-wavefunction matrix element.
+  # hbar_factor = 1.0 is sufficient for PCF and cross-material trend comparison.
+  hbar_factor: 1.0
+
+# --------------------- polarization directions ----------------
+polarizations:
+  Ex: [1.0, 0.0, 0.0]
+  Ey: [0.0, 1.0, 0.0]
+  Ez: [0.0, 0.0, 1.0]
+
+# --------------------- output settings ------------------------
+output:
+  write_cubes: true
+  write_phase_cube: true
+  phase_abs_cutoff: 0.05
+
+# --------------------- mask construction ----------------------
+# mask_mode controls how multiple channels are treated.
+#
+# independent:
+#   Each channel is integrated using its own mask.
+#   Different channels may overlap.
+#
+# priority_partition:
+#   Channels are assigned in the order listed below.
+#   Later channels exclude all grid points already assigned to earlier channels.
+#   REST is the remaining unassigned space.
+#
+# For NaInI4, use priority_partition to reproduce the original code:
+# InI4 first, NaI6 second excluding InI4, REST last.
+mask:
+  mode: priority_partition
+
+# --------------------- polyhedral channels --------------------
+# Each channel is defined by:
+#   name: output channel name
+#   center_symbol: central atom
+#   ligand_symbol: ligand atom
+#   n_ligand: number of nearest-neighbor ligands
+#   r_center_A: radius around center atom, in Å
+#   r_ligand_A: radius around ligand atom, in Å
+#
+# The order matters when mask.mode = priority_partition.
+channels:
+  - name: InI4
+    center_symbol: In
+    ligand_symbol: I
+    n_ligand: 4
+    r_center_A: 2
+    r_ligand_A: 1.5
+
+  - name: NaI6
+    center_symbol: Na
+    ligand_symbol: I
+    n_ligand: 6
+    r_center_A: 2
+    r_ligand_A: 1.5

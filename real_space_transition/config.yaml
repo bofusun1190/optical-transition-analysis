@@ -1,0 +1,48 @@
+# ===================== system =====================
+system:
+  name: Cs2In2Br6
+  wavecar: WAVECAR
+  poscar: POSCAR
+  output_dir: outputs
+
+# ===================== band pair =====================
+calculation:
+  ikpt: 1
+  vbm_band: 43
+  cbm_band: 44
+  spin: 1
+  lgamma: false
+
+  # Use this gap when eigenvalues cannot be read from WAVECAR
+  gap_ref_eV: 1.3784
+  use_gap_ref_fallback: true
+
+  # Set to null to use k point from WAVECAR
+  force_kfrac: null
+  kfrac_tol: 1.0e-6
+
+  # Common prefactor. Set to 1.0 for relative matrix elements and PCF.
+  hbar_factor: 1.0
+
+# ===================== polarization =====================
+polarizations:
+  Ex: [1.0, 0.0, 0.0]
+  Ey: [0.0, 1.0, 0.0]
+  Ez: [0.0, 0.0, 1.0]
+
+# ===================== output =====================
+output:
+  write_cubes: true
+  write_phase_cube: true
+  phase_abs_cutoff: 0.05
+
+# ===================== polyhedral channels =====================
+# You can add more channels if needed.
+# For NaInI4, use ligand_symbol: I and n_ligand: 4.
+channels:
+  - name: InBr6
+    center_symbol: In
+    ligand_symbol: Br
+    n_ligand: 6
+    r_center_A: 3.5
+    r_ligand_A: 3.0

@@ -1,0 +1,14 @@
+WAVECAR
+CHGCAR
+WAVEDER
+vasprun.xml
+OUTCAR
+PROCAR
+EIGENVAL
+DOSCAR
+IBZKPT
+*.cube
+outputs*/
+__pycache__/
+*.pyc
+.DS_Store
